@@ -582,6 +582,7 @@
     }
 }
 
+/* Tablet Responsive */
 @media (max-width: 980px) {
     .stats-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -592,6 +593,7 @@
     }
 }
 
+/* Mobile Filters */
 @media (max-width: 768px) {
     .ledger-filters {
         flex-direction: column;
@@ -604,6 +606,7 @@
     }
 }
 
+/* Small Mobile */
 @media (max-width: 560px) {
     .stats-grid {
         grid-template-columns: 1fr;
@@ -615,6 +618,46 @@
     }
 }
 
+/* Mobile Ledger Table Responsive Fix */
+@media (max-width: 600px) {
+    .table-wrap {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .ledger-table {
+        width: 100%;
+        min-width: 650px;
+        font-size: 0.82rem;
+    }
+
+    .ledger-table th,
+    .ledger-table td {
+        padding: 11px 10px;
+        white-space: nowrap;
+    }
+
+    .ledger-table th:nth-child(3),
+    .ledger-table td:nth-child(3) {
+        white-space: normal;
+        min-width: 120px;
+        max-width: 160px;
+        overflow-wrap: anywhere;
+    }
+
+    .ledger-table th:last-child,
+    .ledger-table td:last-child {
+        min-width: 85px;
+    }
+
+    .icon-btn,
+    .icon-danger {
+        padding: 8px;
+    }
+}
+
+/* Print */
 @media print {
 
     .dash-topbar,
