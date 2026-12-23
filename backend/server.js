@@ -14,7 +14,6 @@ dotenv.config();
 
 const app = express();
 
-const PORT = process.env.PORT || 5000;
 const MONGO_URI = process.env.MONGO_URI;
 
 if (!MONGO_URI) {
@@ -25,13 +24,15 @@ if (!MONGO_URI) {
 app.use(helmet());
 
 // CORS
-app.use(cors({
-    origin: [
-        "http://localhost:5173",
-        "https://khata-app-dun.vercel.app"
-    ],
-    credentials: true
-}));
+app.use(
+    cors({
+        origin: [
+            "http://localhost:5173",
+            "https://khata-app-dun.vercel.app"
+        ],
+        credentials: true
+    })
+);
 
 // Middleware
 app.use(express.json());
@@ -58,18 +59,13 @@ app.use("/api/auth", authRoutes);
 app.use("/api/customers", customerRoutes);
 app.use("/api/transactions", transactionRoutes);
 
-// Database Connection & Server Start
-mongoose.connect(MONGO_URI)
-    .then(() => {
-        console.log("Connected to MongoDB");
-
-        app.listen(PORT, () => {
-            console.log(`Server running on port ${PORT}`);
-        });
-    })
-    .catch((err) => {
-        console.error("MongoDB connection error:", err.message);
-        process.exit(1);
-    });
+// MongoDB Connection
+try {
+    await mongoose.connect(MONGO_URI);
+    console.log("Connected to MongoDB");
+} catch (error) {
+    console.error("MongoDB connection error:", error.message);
+    throw error;
+}
 
 export default app;
