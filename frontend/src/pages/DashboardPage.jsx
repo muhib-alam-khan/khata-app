@@ -24,7 +24,7 @@ import {
 } from "lucide-react";
 import "./DashboardPage.css";
 
-const API_BASE = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
+const API_BASE = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
 export default function DashboardPage() {
     const navigate = useNavigate();
@@ -609,10 +609,10 @@ export default function DashboardPage() {
                                             </div>
                                             <span
                                                 className={`balance-pill ${balance > 0
-                                                        ? "due"
-                                                        : balance < 0
-                                                            ? "advance"
-                                                            : "settled"
+                                                    ? "due"
+                                                    : balance < 0
+                                                        ? "advance"
+                                                        : "settled"
                                                     }`}
                                             >
                                                 {balance.toLocaleString()}

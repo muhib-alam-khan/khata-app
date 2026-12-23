@@ -42,6 +42,14 @@ app.get("/", (req, res) => {
 const PORT = process.env.PORT || 5000;
 const MONGO_URI = process.env.MONGO_URI || "mongodb://127.0.0.1:27017/Kata-App";
 
+app.use(cors({
+    origin: [
+        "http://localhost:5173",
+        "https://khata-app-dun.vercel.app"
+    ],
+    credentials: true
+}));
+
 mongoose
     .connect(MONGO_URI)
     .then(() => {
