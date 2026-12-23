@@ -20,19 +20,44 @@ if (!MONGO_URI) {
     throw new Error("MONGO_URI is missing in environment variables");
 }
 
+// CORS Configuration
+const allowedOrigins = [
+    "http://localhost:5173",
+    "https://khata-app-dun.vercel.app"
+];
+
+const corsOptions = {
+    origin: (origin, callback) => {
+        // Allow requests without an origin (e.g. server-to-server)
+        if (!origin) {
+            return callback(null, true);
+        }
+
+        // Allow fixed production and localhost URLs
+        if (allowedOrigins.includes(origin)) {
+            return callback(null, true);
+        }
+
+        // Allow this project's Vercel preview deployments
+        const isVercelPreview =
+            /^https:\/\/khata-[a-z0-9-]+-muhib-alam-khan1\.vercel\.app$/.test(origin);
+
+        if (isVercelPreview) {
+            return callback(null, true);
+        }
+
+        return callback(new Error("Not allowed by CORS"));
+    },
+    credentials: true,
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"]
+};
+
 // Security
 app.use(helmet());
 
-// CORS
-app.use(
-    cors({
-        origin: [
-            "http://localhost:5173",
-            "https://khata-app-dun.vercel.app"
-        ],
-        credentials: true
-    })
-);
+// CORS must run before API routes
+app.use(cors(corsOptions));
 
 // Middleware
 app.use(express.json());
